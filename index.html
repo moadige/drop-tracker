@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跌幅榜跟踪 · 稳健君</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f5f6f8; color: #1a1a1a; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 18px; margin-top: 32px; border-bottom: 2px solid #eee; padding-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+  th { background: #fafafa; font-weight: 600; }
+  a { color: #2563eb; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .down { color: #d93026; }
+  .up { color: #0a7a3d; }
+  .day-card { background: #fff; border-radius: 8px; padding: 12px 18px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .day-card h3 { margin: 0 0 8px; font-size: 15px; }
+  .day-card pre { white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.5; color: #333; margin: 0; }
+  .chart { background:#fff; border-radius:8px; padding:12px 16px; margin-bottom:10px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .chart-title { font-size:13px; margin-bottom:6px; }
+  svg { display:block; }
+  .statbar { background:#fff; border-radius:8px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .stat-title { font-size:14px; font-weight:600; margin-bottom:10px; }
+  .bar { display:flex; height:26px; border-radius:6px; overflow:hidden; margin-bottom:8px; }
+  .seg { color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center; }
+  .seg.up { background:#16a34a; }
+  .seg.flat { background:#94a3b8; }
+  .seg.down { background:#dc2626; }
+  .badge { display:inline-block; background:#eef2ff; color:#3730a3; border-radius:20px; padding:2px 10px; font-size:12px; margin-left:8px; }
+  .meta { color:#666; font-size:13px; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📉 跌幅榜跟踪 <span class="badge">每日更新</span></h1>
+  <p class="meta">跟踪 A股每日前10跌幅榜，记录上榜后 T+1~T+5 表现。点击股票名可查看新浪详细行情。数据更新至 2026-12-14。</p>
+
+  <h2>今日新上榜</h2>
+  <table>
+    <tr><th>股票</th><th>代码</th><th>上榜日</th><th>上榜跌幅</th></tr>
+    <tr><td><a href='https://finance.sina.com.cn/realstock/company/sz301391/nc.shtml' target='_blank'>卡莱特</a></td><td>301391</td><td>2026-12-14</td><td class='down'>-11.84%</td></tr><tr><td><a href='https://finance.sina.com.cn/realstock/company/sz000656/nc.shtml' target='_blank'>金科股份</a></td><td>000656</td><td>2026-12-14</td><td class='down'>-10.34%</td></tr><tr><td><a href='https://finance.sina.com.cn/realstock/company/sz301395/nc.shtml' target='_blank'>仁信新材</a></td><td>301395</td><td>2026-12-14</td><td class='down'>-10.07%</td></tr><tr><td><a href='https://finance.sina.com.cn/realstock/company/sz002786/nc.shtml' target='_blank'>银宝山新</a></td><td>002786</td><td>2026-12-14</td><td class='down'>-10.01%</td></tr><tr><td><a href='https://finance.sina.com.cn/realstock/company/sh605255/nc.shtml' target='_blank'>天普股份</a></td><td>605255</td><td>2026-12-14</td><td class='down'>-10.01%</td></tr><tr><td><a href='https://finance.sina.com.cn/realstock/company/sh600156/nc.shtml' target='_blank'>华升股份</a></td><td>600156</td><td>2026-12-14</td><td class='down'>-10.0%</td></tr><tr><td><a href='https://finance.sina.com.cn/realstock/company/sz002855/nc.shtml' target='_blank'>捷荣技术</a></td><td>002855</td><td>2026-12-14</td><td class='down'>-9.99%</td></tr><tr><td><a href='https://finance.sina.com.cn/realstock/company/sh603232/nc.shtml' target='_blank'>格尔软件</a></td><td>603232</td><td>2026-12-14</td><td class='down'>-9.98%</td></tr><tr><td><a href='https://finance.sina.com.cn/realstock/company/sz002197/nc.shtml' target='_blank'>证通电子</a></td><td>002197</td><td>2026-12-14</td><td class='down'>-9.95%</td></tr><tr><td><a href='https://finance.sina.com.cn/realstock/company/sz300686/nc.shtml' target='_blank'>智动力</a></td><td>300686</td><td>2026-12-14</td><td class='down'>-9.04%</td></tr>
+  </table>
+
+  <h2>持续观察中（T+1~T+5）</h2>
+  <table>
+    <tr><th>股票</th><th>代码</th><th>上榜日</th><th>上榜跌幅</th><th>最新价</th><th>较上榜日</th></tr>
+    <tr><td colspan="6">暂无持续观察中的股票（明天起开始显示）</td></tr>
+  </table>
+
+  <h2>上榜后走势（T+1~T+5）</h2>
+  <p class="meta">暂无已结束跟踪的股票走势（明天起会开始显示）</p>
+
+  
+
+  <h2>历史日报</h2>
+  <div class="day-card"><h3>2026-12-14</h3><pre># 跌停跟踪日报 · 2026-12-14（周一）| 排名 | 名称 | 代码 | 现价 | 跌幅 ||---|---|---|---|---|| 跌幅榜数据获取失败 |</pre></div>
+</div>
+</body>
+</html>
