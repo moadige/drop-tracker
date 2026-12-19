@@ -38,7 +38,11 @@
   .sentiment-metrics .m { background:#fff; border-radius:8px; padding:8px 16px; box-shadow:0 1px 2px rgba(0,0,0,.05); flex:1; min-width:70px; text-align:center; }
   .sentiment-metrics .m b { display:block; font-size:22px; color:#1a1a1a; }
   .sentiment-metrics .m { font-size:13px; color:#666; }
-  .sentiment-advice { margin:0; font-size:14px; color:#444; line-height:1.5; }
+  a.m { color:#666; text-decoration:none; transition:transform .1s, box-shadow .1s; }
+  a.m:hover { box-shadow:0 2px 8px rgba(37,99,235,.25); transform:translateY(-2px); color:#2563eb; }
+  a.m:hover b { color:#2563eb; }
+  .sentiment-tip { margin:0; font-size:12px; color:#888; margin-top:6px; }
+  .sentiment-advice { margin:0; font-size:14px; color:#444; line-height:1.5; margin-top:4px; }
 </style>
 </head>
 <body>
@@ -53,12 +57,13 @@
       <span class="badge">短线环境 · 数据2026-12-18</span>
     </div>
     <div class="sentiment-metrics">
-      <div class="m"><b>50</b>涨停</div>
-      <div class="m"><b>12</b>跌停</div>
-      <div class="m"><b>3</b>最高连板</div>
-      <div class="m"><b>10</b>连板股</div>
+      <a class="m" href="zt.html" title="点击查看涨停榜"><b>50</b>涨停</a>
+      <a class="m" href="dt.html" title="点击查看跌停榜"><b>12</b>跌停</a>
+      <a class="m" href="lianban.html" title="点击查看连板股"><b>3</b>最高连板</a>
+      <a class="m" href="lianban.html" title="点击查看连板股"><b>10</b>连板股</a>
     </div>
     <p class="sentiment-advice">短线环境一般，立讯波段谨慎参与，控制仓位</p>
+    <p class="sentiment-tip">↗️ 点击上方数字可查看对应排行榜，排行榜内点击股票名可看详情</p>
   </div>
 
 
