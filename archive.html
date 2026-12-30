@@ -1584,5 +1584,14 @@
       });
       document.getElementById('noResult').style.display = shown === 0 ? '' : 'none';
     }
+    // 从主站搜索跳转过来: 读取 ?q= 参数并自动填入搜索
+    (function() {
+      var m = location.search.match(/[?&]q=([^&]+)/);
+      if (m) {
+        var v = decodeURIComponent(m[1]);
+        document.getElementById('search').value = v;
+        filterRows();
+      }
+    })();
   </script>
 </div></body></html>
