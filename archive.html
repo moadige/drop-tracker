@@ -25,12 +25,20 @@
   .item .li { padding-left:8px; }
   .back { display:inline-block; margin-bottom:16px; font-size:14px; }
   .meta { color:#666; font-size:13px; }
+  .filter-bar { display:flex; gap:10px; margin:14px 0; flex-wrap:wrap; }
+  .filter-bar input { flex:1; min-width:200px; padding:9px 14px; border:1px solid #d1d5db; border-radius:8px; font-size:13px; }
+  .filter-bar select { padding:9px 14px; border:1px solid #d1d5db; border-radius:8px; font-size:13px; background:#fff; }
 </style></head><body><div class="wrap">
   <a class="back" href="index.html">← 返回跌幅榜主站</a>
   <h1>📋 简报归档中心</h1>
   <p class="meta">汇总每日简报、周报、月报、市场热点、情绪周期、深度分析。更新至 2026-12-30。</p>
+  <div class="filter-bar">
+    <input id="search" placeholder="🔍 搜索股票名/代码/标题..." oninput="filterRows()">
+    <select id="typeFilter" onchange="filterRows()"><option value="">全部类型</option><option value="情绪周期">情绪周期</option><option value="月报">月报</option><option value="每日简报">每日简报</option><option value="深度分析">深度分析</option><option value="热点观察">热点观察</option></select>
+  </div>
   <h3>归档列表（按日期）</h3>
-  <table><tr><th>日期</th><th>类型</th><th>标题</th></tr><tr><td>2026-12-30</td><td><span class='tag tag-热点观察'>热点观察</span></td><td><a href='#item-2026-12-30-热点观察'>市场热点观察 2026-12-30</a></td></tr><tr><td>2026-12-29</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-29-每日简报'>每日股市简报 2026-12-29</a></td></tr><tr><td>2026-12-29</td><td><span class='tag tag-热点观察'>热点观察</span></td><td><a href='#item-2026-12-29-热点观察'>市场热点观察 2026-12-29</a></td></tr><tr><td>2026-12-29</td><td><span class='tag tag-月报'>月报</span></td><td><a href='#item-2026-12-29-月报'>市场热点月报 2026-12-29</a></td></tr><tr><td>2026-12-29</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-29-情绪周期'>情绪周期 2026-12-29</a></td></tr><tr><td>2026-12-28</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-28-每日简报'>每日股市简报 2026-12-28</a></td></tr><tr><td>2026-12-28</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-28-情绪周期'>情绪周期 2026-12-28</a></td></tr><tr><td>2026-12-25</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-25-每日简报'>每日股市简报 2026-12-25</a></td></tr><tr><td>2026-12-25</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-25-情绪周期'>情绪周期 2026-12-25</a></td></tr><tr><td>2026-12-24</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-24-每日简报'>每日股市简报 2026-12-24</a></td></tr><tr><td>2026-12-24</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-24-情绪周期'>情绪周期 2026-12-24</a></td></tr><tr><td>2026-12-23</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-23-每日简报'>每日股市简报 2026-12-23</a></td></tr><tr><td>2026-12-23</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-23-情绪周期'>情绪周期 2026-12-23</a></td></tr><tr><td>2026-12-22</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-22-每日简报'>每日股市简报 2026-12-22</a></td></tr><tr><td>2026-12-22</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-22-情绪周期'>情绪周期 2026-12-22</a></td></tr><tr><td>2026-12-21</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-21-每日简报'>每日股市简报 2026-12-21</a></td></tr><tr><td>2026-12-21</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-21-情绪周期'>情绪周期 2026-12-21</a></td></tr><tr><td>2026-12-19</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-19-情绪周期'>情绪周期 2026-12-19</a></td></tr><tr><td>2026-12-18</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-18-每日简报'>每日股市简报 2026-12-18</a></td></tr><tr><td>2026-12-17</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-17-每日简报'>每日股市简报 2026-12-17</a></td></tr><tr><td>2026-12-16</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-16-每日简报'>每日股市简报 2026-12-16</a></td></tr><tr><td>2026-12-15</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-15-每日简报'>每日股市简报 2026-12-15</a></td></tr><tr><td>2026-12-14</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-14-每日简报'>每日股市简报 2026-12-14</a></td></tr><tr><td>2026-12-11</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-11-每日简报'>每日股市简报 2026-12-11</a></td></tr><tr><td>2026-12-10</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-10-每日简报'>每日股市简报 2026-12-10</a></td></tr><tr><td>2026-12-09</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-09-每日简报'>每日股市简报 2026-12-09</a></td></tr><tr><td>2026-12-08</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-08-每日简报'>每日股市简报 2026-12-08</a></td></tr><tr><td>2026-12-07</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-07-每日简报'>每日股市简报 2026-12-07</a></td></tr><tr><td>2026-12-04</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-04-每日简报'>每日股市简报 2026-12-04</a></td></tr><tr><td>2026-12-03</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-03-每日简报'>每日股市简报 2026-12-03</a></td></tr></table>
+  <table><tr><th>日期</th><th>类型</th><th>标题</th></tr><tbody id="tbody"><tr class='arow' data-type='热点观察' data-title='市场热点观察 2026-12-30' data-date='2026-12-30'><td>2026-12-30</td><td><span class='tag tag-热点观察'>热点观察</span></td><td><a href='#item-2026-12-30-热点观察'>市场热点观察 2026-12-30</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-29' data-date='2026-12-29'><td>2026-12-29</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-29-每日简报'>每日股市简报 2026-12-29</a></td></tr><tr class='arow' data-type='热点观察' data-title='市场热点观察 2026-12-29' data-date='2026-12-29'><td>2026-12-29</td><td><span class='tag tag-热点观察'>热点观察</span></td><td><a href='#item-2026-12-29-热点观察'>市场热点观察 2026-12-29</a></td></tr><tr class='arow' data-type='月报' data-title='市场热点月报 2026-12-29' data-date='2026-12-29'><td>2026-12-29</td><td><span class='tag tag-月报'>月报</span></td><td><a href='#item-2026-12-29-月报'>市场热点月报 2026-12-29</a></td></tr><tr class='arow' data-type='情绪周期' data-title='情绪周期 2026-12-29' data-date='2026-12-29'><td>2026-12-29</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-29-情绪周期'>情绪周期 2026-12-29</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-28' data-date='2026-12-28'><td>2026-12-28</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-28-每日简报'>每日股市简报 2026-12-28</a></td></tr><tr class='arow' data-type='情绪周期' data-title='情绪周期 2026-12-28' data-date='2026-12-28'><td>2026-12-28</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-28-情绪周期'>情绪周期 2026-12-28</a></td></tr><tr class='arow' data-type='深度分析' data-title='高盟新材-300200' data-date='2026-12-28'><td>2026-12-28</td><td><span class='tag tag-深度分析'>深度分析</span></td><td><a href='#item-2026-12-28-深度分析'>高盟新材-300200</a></td></tr><tr class='arow' data-type='深度分析' data-title='栖霞建设-600533' data-date='2026-12-28'><td>2026-12-28</td><td><span class='tag tag-深度分析'>深度分析</span></td><td><a href='#item-2026-12-28-深度分析'>栖霞建设-600533</a></td></tr><tr class='arow' data-type='深度分析' data-title='回天新材-300041' data-date='2026-12-28'><td>2026-12-28</td><td><span class='tag tag-深度分析'>深度分析</span></td><td><a href='#item-2026-12-28-深度分析'>回天新材-300041</a></td></tr><tr class='arow' data-type='深度分析' data-title='中创环保-300056' data-date='2026-12-28'><td>2026-12-28</td><td><span class='tag tag-深度分析'>深度分析</span></td><td><a href='#item-2026-12-28-深度分析'>中创环保-300056</a></td></tr><tr class='arow' data-type='深度分析' data-title='东华能源-002221' data-date='2026-12-28'><td>2026-12-28</td><td><span class='tag tag-深度分析'>深度分析</span></td><td><a href='#item-2026-12-28-深度分析'>东华能源-002221</a></td></tr><tr class='arow' data-type='深度分析' data-title='C优邦-301639' data-date='2026-12-28'><td>2026-12-28</td><td><span class='tag tag-深度分析'>深度分析</span></td><td><a href='#item-2026-12-28-深度分析'>C优邦-301639</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-25' data-date='2026-12-25'><td>2026-12-25</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-25-每日简报'>每日股市简报 2026-12-25</a></td></tr><tr class='arow' data-type='情绪周期' data-title='情绪周期 2026-12-25' data-date='2026-12-25'><td>2026-12-25</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-25-情绪周期'>情绪周期 2026-12-25</a></td></tr><tr class='arow' data-type='深度分析' data-title='金力永磁-300748' data-date='2026-12-25'><td>2026-12-25</td><td><span class='tag tag-深度分析'>深度分析</span></td><td><a href='#item-2026-12-25-深度分析'>金力永磁-300748</a></td></tr><tr class='arow' data-type='深度分析' data-title='英洛华-000795' data-date='2026-12-25'><td>2026-12-25</td><td><span class='tag tag-深度分析'>深度分析</span></td><td><a href='#item-2026-12-25-深度分析'>英洛华-000795</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-24' data-date='2026-12-24'><td>2026-12-24</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-24-每日简报'>每日股市简报 2026-12-24</a></td></tr><tr class='arow' data-type='情绪周期' data-title='情绪周期 2026-12-24' data-date='2026-12-24'><td>2026-12-24</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-24-情绪周期'>情绪周期 2026-12-24</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-23' data-date='2026-12-23'><td>2026-12-23</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-23-每日简报'>每日股市简报 2026-12-23</a></td></tr><tr class='arow' data-type='情绪周期' data-title='情绪周期 2026-12-23' data-date='2026-12-23'><td>2026-12-23</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-23-情绪周期'>情绪周期 2026-12-23</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-22' data-date='2026-12-22'><td>2026-12-22</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-22-每日简报'>每日股市简报 2026-12-22</a></td></tr><tr class='arow' data-type='情绪周期' data-title='情绪周期 2026-12-22' data-date='2026-12-22'><td>2026-12-22</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-22-情绪周期'>情绪周期 2026-12-22</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-21' data-date='2026-12-21'><td>2026-12-21</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-21-每日简报'>每日股市简报 2026-12-21</a></td></tr><tr class='arow' data-type='情绪周期' data-title='情绪周期 2026-12-21' data-date='2026-12-21'><td>2026-12-21</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-21-情绪周期'>情绪周期 2026-12-21</a></td></tr><tr class='arow' data-type='情绪周期' data-title='情绪周期 2026-12-19' data-date='2026-12-19'><td>2026-12-19</td><td><span class='tag tag-情绪周期'>情绪周期</span></td><td><a href='#item-2026-12-19-情绪周期'>情绪周期 2026-12-19</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-18' data-date='2026-12-18'><td>2026-12-18</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-18-每日简报'>每日股市简报 2026-12-18</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-17' data-date='2026-12-17'><td>2026-12-17</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-17-每日简报'>每日股市简报 2026-12-17</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-16' data-date='2026-12-16'><td>2026-12-16</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-16-每日简报'>每日股市简报 2026-12-16</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-15' data-date='2026-12-15'><td>2026-12-15</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-15-每日简报'>每日股市简报 2026-12-15</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-14' data-date='2026-12-14'><td>2026-12-14</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-14-每日简报'>每日股市简报 2026-12-14</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-11' data-date='2026-12-11'><td>2026-12-11</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-11-每日简报'>每日股市简报 2026-12-11</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-10' data-date='2026-12-10'><td>2026-12-10</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-10-每日简报'>每日股市简报 2026-12-10</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-09' data-date='2026-12-09'><td>2026-12-09</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-09-每日简报'>每日股市简报 2026-12-09</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-08' data-date='2026-12-08'><td>2026-12-08</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-08-每日简报'>每日股市简报 2026-12-08</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-07' data-date='2026-12-07'><td>2026-12-07</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-07-每日简报'>每日股市简报 2026-12-07</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-04' data-date='2026-12-04'><td>2026-12-04</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-04-每日简报'>每日股市简报 2026-12-04</a></td></tr><tr class='arow' data-type='每日简报' data-title='每日股市简报 2026-12-03' data-date='2026-12-03'><td>2026-12-03</td><td><span class='tag tag-每日简报'>每日简报</span></td><td><a href='#item-2026-12-03-每日简报'>每日股市简报 2026-12-03</a></td></tr></tbody></table>
+  <p id="noResult" style="display:none;color:#888;">没有匹配的结果</p>
   <h3>详细内容</h3>
   <div class='item' id='item-2026-12-30-热点观察'><h4>市场热点观察 2026-12-30 <span class='meta'>2026-12-30</span></h4><p>🔥 市场热点观察 · 2026-12-30（周三）</p>
 <p>数据日期：2026-12-30</p>
@@ -235,7 +243,83 @@
 <p>💡 短线环境差，立讯波段暂停，只做观察，别逆势做</p>
 <p>⚠️ 短线环境指标，仅用于辅助判断2.24万短线仓（立讯波段）进出时机。</p>
 <p>主力资金（15年定投、长电）不受此影响。</p>
-<p>数据源：东方财富涨停/跌停池。</p></div><div class='item' id='item-2026-12-25-每日简报'><h4>每日股市简报 2026-12-25 <span class='meta'>2026-12-25</span></h4><!DOCTYPE html>
+<p>数据源：东方财富涨停/跌停池。</p></div><div class='item' id='item-2026-12-28-深度分析'><h4>高盟新材-300200 <span class='meta'>2026-12-28</span></h4><h3>高盟新材（300200）深度分析（2026-12-28）</h3>
+<h4>结论</h4>
+<p>聚氨酯胶粘剂细分小票，营收11亿、净利0.8亿，2026净利下滑30%，PE 42倍——**细分聚焦、业绩下滑、估值偏高，基本面走弱，性价比差**。</p>
+<h4>数据</h4>
+<div class='li'>现价 6.77（-0.29%）｜市值29亿｜PE动41.8倍</div>
+<div class='li'>2026前三季：营收11.14亿、净利0.80亿（同比-30%）</div>
+<div class='li'>近一年-46.5%（腰斩）但仍不便宜（PE42倍）</div>
+<h4>核心判断</h4>
+<div class='li'>细分聚焦（聚氨酯胶为主），体量小、应用窄</div>
+<div class='li'>业绩下滑+估值高 → **&quot;贵且基本面走弱&quot;**</div>
+<div class='li'>**不建议作为首选**</div>
+<h4>风险</h4>
+<p>业绩下滑 / 估值偏高 / 细分小票</p></div><div class='item' id='item-2026-12-28-深度分析'><h4>栖霞建设-600533 <span class='meta'>2026-12-28</span></h4><h3>栖霞建设（600533）深度分析（2026-12-28）</h3>
+<h4>结论</h4>
+<p>**面值退市风险股，风险最高**。股价1.10元距面值退市线（1元）仅0.1元，连续3年巨亏超30亿（-9.38、-18.45、-7.11亿）。一旦跌破1元触发退市，可能血本无归。</p>
+<h4>数据</h4>
+<div class='li'>现价 1.10（-9.84%）｜市值11.55亿｜PE动-0.45</div>
+<div class='li'>2024-9.38亿、2025-18.45亿、2026前三季-7.11亿（连续巨亏）</div>
+<div class='li'>一年从2.82跌到1.10（-55.8%），连续5日阴跌</div>
+<div class='li'>距面值退市线（1元）仅0.1元</div>
+<h4>核心判断</h4>
+<div class='li'>**濒临面值退市**（股价距1元仅0.1元）</div>
+<div class='li'>连续巨亏30亿+，地产困境，经营恶化</div>
+<div class='li'>**坚决不碰，风险最高**</div>
+<h4>风险</h4>
+<p>面值退市（跌破1元触发）/ 连续巨亏 / 地产下行</p></div><div class='item' id='item-2026-12-28-深度分析'><h4>回天新材-300041 <span class='meta'>2026-12-28</span></h4><h3>回天新材（300041）深度分析（2026-12-28）</h3>
+<h4>结论</h4>
+<p>胶粘剂行业龙头之一，应用广（光伏、新能源车、半导体、航天），营收37亿、净利2.5亿，增长17%，PE 20倍合理——**在胶粘剂/电子材料方向里相对优质，优于C优邦、高盟新材**。</p>
+<h4>数据</h4>
+<div class='li'>现价 9.53（+0.63%）｜市值53亿｜PE动20.7倍</div>
+<div class='li'>2026前三季：营收37.26亿、净利2.52亿（同比+17%）</div>
+<div class='li'>净利率6.8%｜近一年-13.3%（回调）</div>
+<h4>核心判断</h4>
+<div class='li'>**行业龙头**：胶粘剂多领域布局，规模大、客户广、抗单一行业风险</div>
+<div class='li'>估值20倍合理，增长17%（PEG约1.2），性价比尚可</div>
+<div class='li'>**比C优邦、高盟新材都更值得研究**</div>
+<h4>风险</h4>
+<p>非低估值（PE20倍）/ 股价近一年回调 / 需看增长能否持续</p></div><div class='item' id='item-2026-12-28-深度分析'><h4>中创环保-300056 <span class='meta'>2026-12-28</span></h4><h3>中创环保（300056）深度分析（2026-12-28）</h3>
+<h4>结论</h4>
+<p>**垃圾股，坚决回避**。连续3年亏损（2024-1.09亿、2025-1.07亿、2026前三季-0.53亿），营收萎缩，无估值锚（PE负），高位崩塌（5天-43%）。</p>
+<h4>数据</h4>
+<div class='li'>现价 6.70（-10.79%）｜市值25.8亿｜PE动-22.8倍（亏损）</div>
+<div class='li'>2026前三季：营收2.45亿、净利-0.53亿</div>
+<div class='li'>5天从11.72跌到6.70（-43%），题材炒作崩塌</div>
+<h4>核心判断</h4>
+<div class='li'>连续3年亏损、营收萎缩 → 无投资价值</div>
+<div class='li'>亏损股PE为负、无估值支撑，纯靠炒作</div>
+<div class='li'>**坚决不碰，不因跌多抄底，下跌可能未结束**</div>
+<h4>风险</h4>
+<p>连续亏损 / 题材退潮 / 下跌趋势未止 / 小盘高波动</p></div><div class='item' id='item-2026-12-28-深度分析'><h4>东华能源-002221 <span class='meta'>2026-12-28</span></h4><h3>东华能源（002221）深度分析（2026-12-28）</h3>
+<h4>结论</h4>
+<p>**退市风险股，坚决不碰**。涉及司法重整+退市风险警示（ST），净资产能否转正存重大不确定性，2025大亏9.21亿，连续跌停。损失可能达100%（血本无归）。</p>
+<h4>数据</h4>
+<div class='li'>现价 2.71（-9.97%）｜市值42.7亿｜PE动-5.58</div>
+<div class='li'>2025全年净利-9.21亿（大亏）</div>
+<div class='li'>一年从10.01跌到2.71（-66%），连续跌停2天</div>
+<div class='li'>主力资金持续净流出</div>
+<h4>核心判断</h4>
+<div class='li'>**退市风险**：涉及重整+ST，净资产可能为负，有退市可能</div>
+<div class='li'>表面&quot;营收300亿、扭亏&quot;是迷惑，核心是**能否保壳**</div>
+<div class='li'>**坚决不碰，连观察都不要**</div>
+<h4>风险</h4>
+<p>退市风险（损失可100%）/ 连续跌停 / 净资产为负隐患</p></div><div class='item' id='item-2026-12-28-深度分析'><h4>C优邦-301639 <span class='meta'>2026-12-28</span></h4><h3>C优邦（301639）深度分析（2026-12-28）</h3>
+<h4>结论</h4>
+<p>优邦科技，2026-12-23新上市次新股（电子装联材料）。核心竞争力：电子胶粘剂细分领域+绑定富士康/立讯，但市占率仅3%、非龙头，PE炒到50倍——**前景一般偏正面，但确定性、性价比都不够**。</p>
+<h4>数据</h4>
+<div class='li'>现价 55.66（上市4天从82.82跌到55.66，-33%）</div>
+<div class='li'>市值59亿｜PE动50倍（发行PE 30倍，上市价28.08元，现价已翻倍）</div>
+<div class='li'>2026前三季：营收11.33亿、净利0.78亿</div>
+<div class='li'>发行PE 30倍，现价较发行价翻倍</div>
+<h4>核心判断</h4>
+<div class='li'>**次新股炒作退潮**（上市初期爆炒→回归）</div>
+<div class='li'>电子胶粘剂国内市占率约3%，非龙头，护城河不深</div>
+<div class='li'>PE 50倍偏高，透支短期成长</div>
+<div class='li'>**不符合稳健价值标准；次新股波动大，不适合现在买入**</div>
+<h4>风险</h4>
+<p>次新股波动极大 / 估值高 / 市占率低非龙头 / 业绩未验证</p></div><div class='item' id='item-2026-12-25-每日简报'><h4>每日股市简报 2026-12-25 <span class='meta'>2026-12-25</span></h4><!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 </head><body>
 <div class="card">
@@ -313,7 +397,37 @@
 <p>💡 短线环境差，立讯波段暂停，只做观察，别逆势做</p>
 <p>⚠️ 短线环境指标，仅用于辅助判断2.24万短线仓（立讯波段）进出时机。</p>
 <p>主力资金（15年定投、长电）不受此影响。</p>
-<p>数据源：东方财富涨停/跌停池。</p></div><div class='item' id='item-2026-12-24-每日简报'><h4>每日股市简报 2026-12-24 <span class='meta'>2026-12-24</span></h4><!DOCTYPE html>
+<p>数据源：东方财富涨停/跌停池。</p></div><div class='item' id='item-2026-12-25-深度分析'><h4>金力永磁-300748 <span class='meta'>2026-12-25</span></h4><h3>金力永磁（300748）深度分析（2026-12-25）</h3>
+<h4>结论</h4>
+<p>全球钕铁硼永磁龙头，营收75亿、净利7.6亿，盈利最强。但利润增长靠**稀土降价红利（毛利率11%→21%）**+需求放量，是**周期成长股**——买它要看稀土周期位置，不是当期利润。</p>
+<h4>数据</h4>
+<div class='li'>现价 26.58（+0.42%）｜市值 367亿｜PE动 38.6倍</div>
+<div class='li'>2026前三季：营收75.66亿、净利7.60亿（同比+48%）</div>
+<div class='li'>净利率10%（板块最优）｜2025净利7.06亿（+143%）</div>
+<div class='li'>毛利率：2024年11.1% → 2025年21.2% → 2026前三季21.6%</div>
+<div class='li'>股价从2025-10最高46.9回落-43.6%</div>
+<h4>利润增长归因（关键）</h4>
+<div class='li'>**60%靠稀土降价（周期红利，不可持续）** + 40%靠营收放量+产品升级（真实成长）</div>
+<div class='li'>稀土一旦涨价，毛利回落，利润增长放缓</div>
+<h4>核心判断</h4>
+<div class='li'>龙头+高增长+回调充分，比英洛华、C优邦值得关注</div>
+<div class='li'>但**周期股，市场在&quot;利润最好&quot;时提前见顶回落**（股价-43.6%）</div>
+<div class='li'>**买它看稀土周期，非当期利润**；不适合无脑长持</div>
+<h4>风险</h4>
+<p>稀土价格反弹压缩毛利 / 周期定价 / 估值不便宜</p></div><div class='item' id='item-2026-12-25-深度分析'><h4>英洛华-000795 <span class='meta'>2026-12-25</span></h4><h3>英洛华（000795）深度分析（2026-12-25）</h3>
+<h4>结论</h4>
+<p>稀土永磁材料公司（横店集团旗下），净利仅2亿、几乎不增长，却50倍PE、125亿市值——**估值严重透支，典型题材炒作**，不符合稳健价值投资标准。</p>
+<h4>数据</h4>
+<div class='li'>现价 11.24（+5.84%，放量大涨）｜市值 125亿｜PE动 49.8倍</div>
+<div class='li'>2026前三季：营收35.14亿、净利2.03亿（同比+1%，增长乏力）</div>
+<div class='li'>净利率仅5.8%（稀土永磁低毛利行业）</div>
+<div class='li'>近20日+38.6%、近60日+24.6%，短期已炒高</div>
+<h4>核心判断</h4>
+<div class='li'>盈利停滞、净利率低、估值50倍 → **无安全边际**</div>
+<div class='li'>稀土概念波动大，题材退潮就是坑</div>
+<div class='li'>**不追高；若看好稀土赛道，等估值回PE20-30倍再评估**</div>
+<h4>风险</h4>
+<p>估值透支 / 盈利不增长 / 短期炒高 / 题材波动</p></div><div class='item' id='item-2026-12-24-每日简报'><h4>每日股市简报 2026-12-24 <span class='meta'>2026-12-24</span></h4><!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 </head><body>
 <div class="card">
@@ -1452,4 +1566,23 @@
   </div>
 </div>
 </body></html></div>
+  <script>
+    function filterRows() {
+      var q = document.getElementById('search').value.toLowerCase();
+      var t = document.getElementById('typeFilter').value;
+      var rows = document.querySelectorAll('.arow');
+      var shown = 0;
+      rows.forEach(function(r) {
+        var title = r.getAttribute('data-title').toLowerCase();
+        var type = r.getAttribute('data-type');
+        var date = r.getAttribute('data-date');
+        var matchQ = !q || title.indexOf(q) >= 0 || date.indexOf(q) >= 0;
+        var matchT = !t || type === t;
+        var ok = matchQ && matchT;
+        r.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      document.getElementById('noResult').style.display = shown === 0 ? '' : 'none';
+    }
+  </script>
 </div></body></html>
